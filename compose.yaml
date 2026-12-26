@@ -9,15 +9,6 @@ services:
       - ./src:/var/www/html
     ports:
       - "8000:8000"
-    environment:
-      APP_ENV: local
-      APP_DEBUG: "true"
-      DB_CONNECTION: pgsql
-      DB_HOST: db
-      DB_PORT: "5432"
-      DB_DATABASE: leathercost
-      DB_USERNAME: leathercost
-      DB_PASSWORD: dev_leathercost_2026
     command: php artisan serve --host=0.0.0.0 --port=8000
     depends_on:
       db:
@@ -29,7 +20,7 @@ services:
     environment:
       POSTGRES_DB: leathercost
       POSTGRES_USER: leathercost
-      POSTGRES_PASSWORD: dev_leathercost_2026
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in root .env}"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
