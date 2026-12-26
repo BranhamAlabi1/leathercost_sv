@@ -72,4 +72,28 @@ class Material extends Model
     {
         return $this->hasMany(CostCalculationLine::class, 'source_material_id');
     }
+
+    public function syncCurrentCostFromLatestPrice(): void
+    {
+        $latest = $this->priceHistory()->with('purchaseUnit')->first();
+
+        if (! $latest || ! $latest->purchaseUnit) {
+            $this->current_unit_cost = 0;
+            $this->saveQuietly();
+
+            return;
+        }
+
+        $usageUnit = $this->usageUnit()->first();
+
+        if (! $usageUnit) {
+            return;
+        }
+
+        $ratio = bcdiv((string) $usageUnit->conversion_factor, (string) $latest->purchaseUnit->conversion_factor, 12);
+        $cost = bcmul((string) $latest->purchase_price, $ratio, 10);
+
+        $this->current_unit_cost = round((float) $cost, 4);
+        $this->saveQuietly();
+    }
 }
