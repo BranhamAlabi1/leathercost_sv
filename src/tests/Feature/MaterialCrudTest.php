@@ -35,7 +35,7 @@ class MaterialCrudTest extends TestCase
         $this->get(route('materials.index'))
             ->assertOk()
             ->assertSee('Cuero test listado')
-            ->assertSee('$ 0.0129');
+            ->assertSee('$ 0.01');
     }
 
     public function test_create_page_loads_with_units_and_categories(): void

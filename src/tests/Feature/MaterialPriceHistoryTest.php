@@ -35,7 +35,7 @@ class MaterialPriceHistoryTest extends TestCase
         $this->get(route('materials.show', $material))
             ->assertOk()
             ->assertSee('Historial de precios')
-            ->assertSee('12.5000')
+            ->assertSee('12.50')
             ->assertSee('Compra de proveedor A');
     }
 

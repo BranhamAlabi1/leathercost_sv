@@ -38,7 +38,7 @@
                     <tr>
                         <td class="px-4 py-3 font-medium text-stone-900">{{ $expense->name }}</td>
                         <td class="px-4 py-3 text-stone-600">{{ $typeLabels[$expense->expense_type] ?? $expense->expense_type }}</td>
-                        <td class="px-4 py-3 text-right font-medium text-stone-900">$ {{ number_format((float) $expense->amount, 4) }} {{ $expense->currency }}</td>
+                        <td class="px-4 py-3 text-right font-medium text-stone-900">{{ \App\Support\Money::format($expense->amount) }} {{ $expense->currency }}</td>
                         <td class="px-4 py-3 text-stone-600">{{ $frequencyLabels[$expense->frequency] ?? $expense->frequency }}</td>
                         <td class="px-4 py-3 text-stone-600">
                             @if ($expense->activeRule)

@@ -39,7 +39,7 @@
                             {{ $material->purchaseUnit?->symbol }} → {{ $material->usageUnit?->symbol }}
                         </td>
                         <td class="px-4 py-3 text-right font-medium text-stone-900">
-                            $ {{ number_format((float) $material->current_unit_cost, 4) }}
+                            {{ \App\Support\Money::format($material->current_unit_cost) }}
                         </td>
                         <td class="px-4 py-3">
                             @if ($material->is_active)

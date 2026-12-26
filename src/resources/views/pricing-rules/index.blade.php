@@ -42,7 +42,7 @@
                         <td class="px-4 py-3 text-stone-600">{{ $methodLabels[$rule->pricing_method] ?? $rule->pricing_method }}</td>
                         <td class="px-4 py-3 text-right font-medium text-stone-900">
                             @if ($rule->pricing_method === 'fixed_price')
-                                $ {{ number_format((float) $rule->fixed_amount, 4) }}
+                                {{ \App\Support\Money::format($rule->fixed_amount) }}
                             @else
                                 {{ rtrim(rtrim(number_format((float) $rule->percentage, 4, '.', ''), '0'), '.') }}%
                             @endif

@@ -22,22 +22,22 @@
     </div>
 
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <div class="rounded-lg border border-stone-200 bg-white p-4"><p class="text-xs font-medium uppercase text-stone-500">Materiales</p><p class="mt-1 text-lg font-semibold text-stone-900">$ {{ number_format((float) $calculation->material_cost, 4) }}</p></div>
-        <div class="rounded-lg border border-stone-200 bg-white p-4"><p class="text-xs font-medium uppercase text-stone-500">Mano de obra</p><p class="mt-1 text-lg font-semibold text-stone-900">$ {{ number_format((float) $calculation->labor_cost, 4) }}</p></div>
-        <div class="rounded-lg border border-stone-200 bg-white p-4"><p class="text-xs font-medium uppercase text-stone-500">Gastos indirectos</p><p class="mt-1 text-lg font-semibold text-stone-900">$ {{ number_format((float) $calculation->overhead_cost, 4) }}</p></div>
-        <div class="rounded-lg border border-stone-200 bg-white p-4"><p class="text-xs font-medium uppercase text-stone-500">Costo total ({{ rtrim(rtrim(number_format((float) $calculation->quantity, 4, '.', ''), '0'), '.') }} uds)</p><p class="mt-1 text-lg font-semibold text-stone-900">$ {{ number_format((float) $calculation->total_cost, 4) }}</p></div>
-        <div class="rounded-lg border border-amber-200 bg-amber-50 p-4"><p class="text-xs font-medium uppercase text-amber-800">Costo unitario</p><p class="mt-1 text-lg font-semibold text-amber-950">$ {{ number_format((float) $calculation->unit_cost, 4) }}</p></div>
+        <div class="rounded-lg border border-stone-200 bg-white p-4"><p class="text-xs font-medium uppercase text-stone-500">Materiales</p><p class="mt-1 text-lg font-semibold text-stone-900">{{ \App\Support\Money::format($calculation->material_cost) }}</p></div>
+        <div class="rounded-lg border border-stone-200 bg-white p-4"><p class="text-xs font-medium uppercase text-stone-500">Mano de obra</p><p class="mt-1 text-lg font-semibold text-stone-900">{{ \App\Support\Money::format($calculation->labor_cost) }}</p></div>
+        <div class="rounded-lg border border-stone-200 bg-white p-4"><p class="text-xs font-medium uppercase text-stone-500">Gastos indirectos</p><p class="mt-1 text-lg font-semibold text-stone-900">{{ \App\Support\Money::format($calculation->overhead_cost) }}</p></div>
+        <div class="rounded-lg border border-stone-200 bg-white p-4"><p class="text-xs font-medium uppercase text-stone-500">Costo total ({{ rtrim(rtrim(number_format((float) $calculation->quantity, 4, '.', ''), '0'), '.') }} uds)</p><p class="mt-1 text-lg font-semibold text-stone-900">{{ \App\Support\Money::format($calculation->total_cost) }}</p></div>
+        <div class="rounded-lg border border-amber-200 bg-amber-50 p-4"><p class="text-xs font-medium uppercase text-amber-800">Costo unitario</p><p class="mt-1 text-lg font-semibold text-amber-950">{{ \App\Support\Money::format($calculation->unit_cost) }}</p></div>
     </div>
 
     <div class="mt-6 grid gap-4 md:grid-cols-2">
         <section class="rounded-lg border border-stone-200 bg-white p-5">
             <h2 class="text-sm font-semibold uppercase tracking-wide text-stone-500">Precio detalle</h2>
-            <p class="mt-2 text-2xl font-semibold text-stone-900">{{ $calculation->suggested_retail_price !== null ? '$ '.number_format((float) $calculation->suggested_retail_price, 4) : 'Sin regla' }}</p>
+            <p class="mt-2 text-2xl font-semibold text-stone-900">{{ $calculation->suggested_retail_price !== null ? \App\Support\Money::format($calculation->suggested_retail_price) : 'Sin regla' }}</p>
             <p class="mt-1 text-xs text-stone-500">{{ $calculation->retailPricingRule ? $calculation->retailPricingRule->name.' · '.$calculation->retailPricingRule->pricing_method : 'No se aplicó regla de detalle.' }}</p>
         </section>
         <section class="rounded-lg border border-stone-200 bg-white p-5">
             <h2 class="text-sm font-semibold uppercase tracking-wide text-stone-500">Precio mayoreo</h2>
-            <p class="mt-2 text-2xl font-semibold text-stone-900">{{ $calculation->suggested_wholesale_price !== null ? '$ '.number_format((float) $calculation->suggested_wholesale_price, 4) : 'Sin regla' }}</p>
+            <p class="mt-2 text-2xl font-semibold text-stone-900">{{ $calculation->suggested_wholesale_price !== null ? \App\Support\Money::format($calculation->suggested_wholesale_price) : 'Sin regla' }}</p>
             <p class="mt-1 text-xs text-stone-500">{{ $calculation->wholesalePricingRule ? $calculation->wholesalePricingRule->name.' · '.$calculation->wholesalePricingRule->pricing_method : 'No se aplicó regla de mayoreo.' }}</p>
         </section>
     </div>
@@ -69,8 +69,8 @@
                             <td class="px-4 py-3 text-stone-800">{{ $line->description }}</td>
                             <td class="px-4 py-3 text-right text-stone-700">{{ rtrim(rtrim(number_format((float) $line->quantity, 6, '.', ''), '0'), '.') }}</td>
                             <td class="px-4 py-3 text-stone-600">{{ $line->unit_label }}</td>
-                            <td class="px-4 py-3 text-right text-stone-700">$ {{ number_format((float) $line->unit_cost, 4) }}</td>
-                            <td class="px-4 py-3 text-right font-medium text-stone-900">$ {{ number_format((float) $line->total_cost, 4) }}</td>
+                            <td class="px-4 py-3 text-right text-stone-700">{{ \App\Support\Money::format($line->unit_cost) }}</td>
+                            <td class="px-4 py-3 text-right font-medium text-stone-900">{{ \App\Support\Money::format($line->total_cost) }}</td>
                         </tr>
                     @empty
                         <tr><td colspan="6" class="px-4 py-8 text-center text-stone-500">Este cálculo no tiene líneas de costo.</td></tr>

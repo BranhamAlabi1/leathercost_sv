@@ -3,9 +3,12 @@
 @section('title', 'Cómo usar la aplicación · LeatherCost SV')
 
 @section('content')
-    <div class="mb-8 rounded-xl border border-stone-200 bg-white p-6 sm:p-8">
-        <p class="text-xs font-semibold uppercase tracking-widest text-amber-800">Guía rápida</p>
-        <h1 class="mt-1 text-3xl font-semibold tracking-tight text-stone-900">Cómo usar LeatherCost SV</h1>
+    <div class="leather-hero mb-8 rounded-xl border border-stone-200 bg-white p-6 sm:p-10">
+        <p class="inline-flex items-center gap-2 rounded-full border border-amber-700 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-800">
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-800"></span>
+            Guía rápida
+        </p>
+        <h1 class="mt-3 text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">Cómo usar LeatherCost SV</h1>
         <p class="mt-3 max-w-3xl text-sm leading-relaxed text-stone-600">
             LeatherCost SV te ayuda a saber cuánto cuesta fabricar cada producto de cuero y a definir sus precios de venta.
             El recorrido siempre es el mismo: cargas tus insumos, armas el producto y su receta, y luego calculas el costo.

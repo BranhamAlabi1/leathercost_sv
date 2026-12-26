@@ -92,13 +92,13 @@ class CostCalculationTest extends TestCase
         $this->get(route('cost-calculations.index'))
             ->assertOk()
             ->assertSee('Receta escenario')
-            ->assertSee('$ 3.8060');
+            ->assertSee('$ 3.81');
 
         $this->get(route('cost-calculations.show', $calculation))
             ->assertOk()
             ->assertSee('Desglose de líneas')
             ->assertSee('Material: Cuero escenario')
-            ->assertSee('$ 76.1200');
+            ->assertSee('$ 76.12');
 
         $this->get(route('cost-calculations.report', $calculation))
             ->assertOk()

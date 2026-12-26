@@ -39,7 +39,7 @@
                     <select id="retail_pricing_rule_id" name="retail_pricing_rule_id" class="w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm focus:border-amber-700 focus:outline-none focus:ring-1 focus:ring-amber-700">
                         <option value="">Usar regla predeterminada</option>
                         @foreach ($retailRules as $rule)
-                            <option value="{{ $rule->id }}" @selected((string) old('retail_pricing_rule_id') === (string) $rule->id)>{{ $rule->name }} · {{ ['markup' => 'markup', 'margin' => 'margen', 'fixed_price' => 'precio fijo'][$rule->pricing_method] }} {{ $rule->pricing_method === 'fixed_price' ? '$'.number_format((float) $rule->fixed_amount, 4) : rtrim(rtrim(number_format((float) $rule->percentage, 4, '.', ''), '0'), '.').'%' }}</option>
+                            <option value="{{ $rule->id }}" @selected((string) old('retail_pricing_rule_id') === (string) $rule->id)>{{ $rule->name }} · {{ ['markup' => 'markup', 'margin' => 'margen', 'fixed_price' => 'precio fijo'][$rule->pricing_method] }} {{ $rule->pricing_method === 'fixed_price' ? \App\Support\Money::format($rule->fixed_amount) : rtrim(rtrim(number_format((float) $rule->percentage, 4, '.', ''), '0'), '.').'%' }}</option>
                         @endforeach
                     </select>
                     @error('retail_pricing_rule_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
@@ -49,7 +49,7 @@
                     <select id="wholesale_pricing_rule_id" name="wholesale_pricing_rule_id" class="w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm focus:border-amber-700 focus:outline-none focus:ring-1 focus:ring-amber-700">
                         <option value="">Usar regla predeterminada</option>
                         @foreach ($wholesaleRules as $rule)
-                            <option value="{{ $rule->id }}" @selected((string) old('wholesale_pricing_rule_id') === (string) $rule->id)>{{ $rule->name }} · {{ ['markup' => 'markup', 'margin' => 'margen', 'fixed_price' => 'precio fijo'][$rule->pricing_method] }} {{ $rule->pricing_method === 'fixed_price' ? '$'.number_format((float) $rule->fixed_amount, 4) : rtrim(rtrim(number_format((float) $rule->percentage, 4, '.', ''), '0'), '.').'%' }}</option>
+                            <option value="{{ $rule->id }}" @selected((string) old('wholesale_pricing_rule_id') === (string) $rule->id)>{{ $rule->name }} · {{ ['markup' => 'markup', 'margin' => 'margen', 'fixed_price' => 'precio fijo'][$rule->pricing_method] }} {{ $rule->pricing_method === 'fixed_price' ? \App\Support\Money::format($rule->fixed_amount) : rtrim(rtrim(number_format((float) $rule->percentage, 4, '.', ''), '0'), '.').'%' }}</option>
                         @endforeach
                     </select>
                     @error('wholesale_pricing_rule_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror

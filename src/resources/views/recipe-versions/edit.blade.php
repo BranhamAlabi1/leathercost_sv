@@ -127,7 +127,7 @@
                                 <td class="px-4 py-2 text-right text-stone-700">{{ rtrim(rtrim(number_format((float) $operation->quantity, 4, '.', ''), '0'), '.') }}</td>
                                 <td class="px-4 py-2 text-stone-600">
                                     @if ((float) $operation->direct_cost > 0)
-                                        Directo: $ {{ number_format((float) $operation->direct_cost, 4) }}
+                                        Directo: {{ \App\Support\Money::format($operation->direct_cost) }}
                                     @else
                                         {{ $operation->laborRate?->name ?? 'Sin tarifa' }}
                                     @endif
@@ -164,7 +164,7 @@
                             <select id="labor_rate_id" name="labor_rate_id" class="w-full rounded-md border border-stone-300 bg-white px-3 py-2 text-sm focus:border-amber-700 focus:outline-none focus:ring-1 focus:ring-amber-700">
                                 <option value="">Sin tarifa (usar costo directo)</option>
                                 @foreach ($laborRates as $rate)
-                                    <option value="{{ $rate->id }}" @selected((string) old('labor_rate_id') === (string) $rate->id)>{{ $rate->name }} · {{ ['hour' => 'hora', 'minute' => 'minuto', 'piece' => 'pieza', 'operation' => 'operación'][$rate->rate_type] }} · ${{ number_format((float) $rate->rate_amount, 4) }}</option>
+                                    <option value="{{ $rate->id }}" @selected((string) old('labor_rate_id') === (string) $rate->id)>{{ $rate->name }} · {{ ['hour' => 'hora', 'minute' => 'minuto', 'piece' => 'pieza', 'operation' => 'operación'][$rate->rate_type] }} · {{ \App\Support\Money::format($rate->rate_amount) }}</option>
                                 @endforeach
                             </select>
                             @error('labor_rate_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror

@@ -59,7 +59,7 @@
                 </div>
                 <div>
                     <dt class="text-stone-500">Costo vigente por unidad de consumo</dt>
-                    <dd class="mt-0.5 text-lg font-semibold text-stone-900">$ {{ number_format((float) $material->current_unit_cost, 4) }}</dd>
+                    <dd class="mt-0.5 text-lg font-semibold text-stone-900">{{ \App\Support\Money::format($material->current_unit_cost) }}</dd>
                 </div>
                 <div>
                     <dt class="text-stone-500">Desperdicio</dt>
@@ -138,7 +138,7 @@
                     @forelse ($prices as $price)
                         <tr>
                             <td class="px-4 py-3 text-stone-700">{{ $price->effective_at?->format('d/m/Y H:i') }}</td>
-                            <td class="px-4 py-3 text-right font-medium text-stone-900">$ {{ number_format((float) $price->purchase_price, 4) }}</td>
+                            <td class="px-4 py-3 text-right font-medium text-stone-900">{{ \App\Support\Money::format($price->purchase_price) }}</td>
                             <td class="px-4 py-3 text-stone-600">{{ $price->purchaseUnit?->symbol }} ({{ $price->purchaseUnit?->name }})</td>
                             <td class="px-4 py-3 text-stone-600">{{ $price->notes ?: '—' }}</td>
                             <td class="px-4 py-3 text-right">

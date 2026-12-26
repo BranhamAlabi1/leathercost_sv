@@ -20,7 +20,7 @@
         <div>
             <a href="{{ route('overhead-expenses.index') }}" class="text-sm text-stone-500 hover:text-stone-800">← Volver a gastos indirectos</a>
             <h1 class="mt-2 text-2xl font-semibold text-stone-900">{{ $expense->name }}</h1>
-            <p class="mt-1 text-sm text-stone-600">{{ $typeLabels[$expense->expense_type] ?? $expense->expense_type }} · $ {{ number_format((float) $expense->amount, 4) }} {{ $expense->currency }} · {{ $frequencyLabels[$expense->frequency] ?? $expense->frequency }}</p>
+            <p class="mt-1 text-sm text-stone-600">{{ $typeLabels[$expense->expense_type] ?? $expense->expense_type }} · {{ \App\Support\Money::format($expense->amount) }} {{ $expense->currency }} · {{ $frequencyLabels[$expense->frequency] ?? $expense->frequency }}</p>
         </div>
         <div class="flex items-center gap-3">
             <a href="{{ route('overhead-expenses.edit', $expense) }}" class="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50">Editar</a>

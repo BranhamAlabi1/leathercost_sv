@@ -32,7 +32,7 @@
                     <tr>
                         <td class="px-4 py-3 font-medium text-stone-900">{{ $rate->name }}</td>
                         <td class="px-4 py-3 text-stone-600">{{ $typeLabels[$rate->rate_type] ?? $rate->rate_type }}</td>
-                        <td class="px-4 py-3 text-right font-medium text-stone-900">$ {{ number_format((float) $rate->rate_amount, 4) }} {{ $rate->currency }}</td>
+                        <td class="px-4 py-3 text-right font-medium text-stone-900">{{ \App\Support\Money::format($rate->rate_amount) }} {{ $rate->currency }}</td>
                         <td class="px-4 py-3 text-stone-600">{{ $rate->effective_from?->format('d/m/Y') }} — {{ $rate->effective_to?->format('d/m/Y') ?? 'sin fin' }}</td>
                         <td class="px-4 py-3"><span class="rounded-full px-2 py-1 text-xs font-medium {{ $rate->is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-stone-100 text-stone-600' }}">{{ $rate->is_active ? 'Activa' : 'Inactiva' }}</span></td>
                         <td class="px-4 py-3 text-right">

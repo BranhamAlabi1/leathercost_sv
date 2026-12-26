@@ -37,12 +37,12 @@
                             <div class="text-xs text-stone-500">{{ $calculation->recipeVersion?->recipe?->name }} · v{{ $calculation->recipeVersion?->version_number }}</div>
                         </td>
                         <td class="px-4 py-3 text-right text-stone-700">{{ rtrim(rtrim(number_format((float) $calculation->quantity, 4, '.', ''), '0'), '.') }}</td>
-                        <td class="px-4 py-3 text-right font-medium text-stone-900">$ {{ number_format((float) $calculation->total_cost, 4) }}</td>
-                        <td class="px-4 py-3 text-right font-medium text-stone-900">$ {{ number_format((float) $calculation->unit_cost, 4) }}</td>
+                        <td class="px-4 py-3 text-right font-medium text-stone-900">{{ \App\Support\Money::format($calculation->total_cost) }}</td>
+                        <td class="px-4 py-3 text-right font-medium text-stone-900">{{ \App\Support\Money::format($calculation->unit_cost) }}</td>
                         <td class="px-4 py-3 text-right text-stone-600">
-                            {{ $calculation->suggested_retail_price !== null ? '$ '.number_format((float) $calculation->suggested_retail_price, 4) : '—' }}
+                            {{ $calculation->suggested_retail_price !== null ? \App\Support\Money::format($calculation->suggested_retail_price) : '—' }}
                             /
-                            {{ $calculation->suggested_wholesale_price !== null ? '$ '.number_format((float) $calculation->suggested_wholesale_price, 4) : '—' }}
+                            {{ $calculation->suggested_wholesale_price !== null ? \App\Support\Money::format($calculation->suggested_wholesale_price) : '—' }}
                         </td>
                         <td class="px-4 py-3 text-right">
                             <div class="flex justify-end gap-3">

@@ -121,9 +121,9 @@ class ProductMediaTest extends TestCase
             ->assertSee('products/billetera.png', false)
             ->assertSee('Café')
             ->assertSee('Negro')
-            ->assertSee('$ 3.8060')
-            ->assertSee('$ 5.7090')
-            ->assertSee('$ 5.0747')
+            ->assertSee('$ 3.81')
+            ->assertSee('$ 5.71')
+            ->assertSee('$ 5.07')
             ->assertDontSee('Producto inactivo')
             ->assertDontSee('products/inactivo.png', false);
 

@@ -311,12 +311,12 @@ class DemoDataSeeder extends Seeder
             $path = 'products/'.$media['slug'].'.svg';
             $existingMedia = $product->media()->where('file_path', $path)->first();
 
-            if (! $existingMedia) {
-                Storage::disk('public')->put(
-                    $path,
-                    $this->productImage($definition['name'], $definition['category'], $media['type']),
-                );
+            Storage::disk('public')->put(
+                $path,
+                $this->productImage($definition['name'], $definition['category'], $media['type']),
+            );
 
+            if (! $existingMedia) {
                 ProductMedia::create([
                     'product_id' => $product->id,
                     'file_path' => $path,
@@ -638,31 +638,32 @@ class DemoDataSeeder extends Seeder
         $safeCategory = htmlspecialchars(mb_strtoupper($category), ENT_QUOTES | ENT_XML1, 'UTF-8');
 
         $shape = match ($type) {
-            'bag' => '<rect x="270" y="230" width="260" height="210" rx="34" fill="#6b3f23"/><path d="M330 235 C330 135 470 135 470 235" fill="none" stroke="#4a2a17" stroke-width="18" stroke-linecap="round"/><rect x="310" y="320" width="180" height="12" rx="6" fill="#c99b6d"/><circle cx="490" cy="300" r="10" fill="#d9b382"/>',
-            'wallet' => '<rect x="230" y="255" width="340" height="190" rx="28" fill="#7a4827"/><path d="M230 320 C310 355 490 355 570 320" fill="none" stroke="#c99b6d" stroke-width="12"/><rect x="355" y="350" width="90" height="42" rx="10" fill="#4a2a17"/><circle cx="400" cy="371" r="12" fill="#d9b382"/>',
-            'belt' => '<rect x="150" y="330" width="500" height="64" rx="28" fill="#6b3f23"/><rect x="550" y="308" width="100" height="108" rx="16" fill="none" stroke="#9a7b4f" stroke-width="16"/><rect x="595" y="308" width="12" height="108" fill="#9a7b4f"/>'.'<circle cx="270" cy="362" r="8" fill="#3d2415"/><circle cx="315" cy="362" r="8" fill="#3d2415"/><circle cx="360" cy="362" r="8" fill="#3d2415"/>',
-            default => '<rect x="240" y="215" width="320" height="235" rx="30" fill="#5f3a22"/><rect x="270" y="240" width="260" height="185" rx="20" fill="#8a5a36"/><path d="M270 420 H530" stroke="#c99b6d" stroke-width="10"/><circle cx="510" cy="420" r="14" fill="#d9b382"/><circle cx="280" cy="310" r="44" fill="#e7d3b1" opacity="0.85"/>',
+            'bag' => '<rect x="270" y="230" width="260" height="210" rx="34" fill="#b06c3c"/><path d="M330 235 C330 135 470 135 470 235" fill="none" stroke="#e2b27c" stroke-width="18" stroke-linecap="round"/><rect x="310" y="320" width="180" height="12" rx="6" fill="#f3d3a5"/><circle cx="490" cy="300" r="10" fill="#f7e0bd"/>',
+            'wallet' => '<rect x="230" y="255" width="340" height="190" rx="28" fill="#bb7543"/><path d="M230 320 C310 355 490 355 570 320" fill="none" stroke="#f1cc99" stroke-width="12"/><rect x="355" y="350" width="90" height="42" rx="10" fill="#6f4327"/><circle cx="400" cy="371" r="12" fill="#f7e0bd"/>',
+            'belt' => '<rect x="150" y="330" width="500" height="64" rx="28" fill="#b06c3c"/><rect x="550" y="308" width="100" height="108" rx="16" fill="none" stroke="#e0b67e" stroke-width="16"/><rect x="595" y="308" width="12" height="108" fill="#e0b67e"/>'.'<circle cx="270" cy="362" r="8" fill="#2a190e"/><circle cx="315" cy="362" r="8" fill="#2a190e"/><circle cx="360" cy="362" r="8" fill="#2a190e"/>',
+            default => '<rect x="240" y="215" width="320" height="235" rx="30" fill="#8a532e"/><rect x="270" y="240" width="260" height="185" rx="20" fill="#c07c49"/><path d="M270 420 H530" stroke="#f1cc99" stroke-width="10"/><circle cx="510" cy="420" r="14" fill="#f7e0bd"/><circle cx="280" cy="310" r="44" fill="#f7e0bd" opacity="0.85"/>',
         };
 
         return <<<SVG
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="{$safeTitle}">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f4ede2"/>
-      <stop offset="100%" stop-color="#e3d2bc"/>
+      <stop offset="0%" stop-color="#3b2416"/>
+      <stop offset="100%" stop-color="#1c110a"/>
     </linearGradient>
     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#d8c2a6"/>
-      <stop offset="100%" stop-color="#c7ad8d"/>
+      <stop offset="0%" stop-color="#5a3820"/>
+      <stop offset="100%" stop-color="#24150c"/>
     </linearGradient>
   </defs>
   <rect width="800" height="600" fill="url(#bg)"/>
-  <circle cx="660" cy="110" r="130" fill="#c99b6d" opacity="0.25"/>
-  <circle cx="110" cy="500" r="170" fill="#a8794f" opacity="0.16"/>
-  <rect x="0" y="470" width="800" height="130" fill="url(#floor)" opacity="0.6"/>
+  <circle cx="660" cy="110" r="130" fill="#c98a52" opacity="0.18"/>
+  <circle cx="110" cy="500" r="170" fill="#a8794f" opacity="0.13"/>
+  <rect x="0" y="470" width="800" height="130" fill="url(#floor)" opacity="0.75"/>
+  <rect x="26" y="26" width="748" height="548" rx="24" fill="none" stroke="#e0ae78" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="9 9"/>
   {$shape}
-  <text x="400" y="515" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#3f2a1c">{$safeTitle}</text>
-  <text x="400" y="550" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" letter-spacing="3" fill="#6f5540">{$safeCategory} · LEATHERCOST SV</text>
+  <text x="400" y="515" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#f9ecda">{$safeTitle}</text>
+  <text x="400" y="550" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" letter-spacing="3" fill="#d3b28c">{$safeCategory} · LEATHERCOST SV</text>
 </svg>
 SVG;
     }
