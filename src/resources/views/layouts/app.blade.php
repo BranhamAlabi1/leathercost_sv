@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'LeatherCost SV')</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="min-h-screen bg-stone-100 text-stone-800 antialiased">
+    <header class="border-b border-stone-200 bg-white">
+        <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+            <a href="{{ url('/') }}" class="text-lg font-semibold tracking-tight text-stone-900">LeatherCost SV</a>
+            <nav class="flex items-center gap-4 text-sm font-medium">
+                <a href="{{ url('/') }}" class="text-stone-600 transition hover:text-stone-900">Inicio</a>
+                <a href="{{ route('material-categories.index') }}" class="text-amber-800 transition hover:text-amber-950">Categorías de materiales</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 py-8">
+        @if (session('status'))
+            <div class="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+                {{ session('status') }}
+            </div>
+        @endif
+
+        @yield('content')
+    </main>
+</body>
+</html>
