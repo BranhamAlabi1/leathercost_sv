@@ -13,7 +13,8 @@
             <nav class="flex items-center gap-4 text-sm font-medium">
                 <a href="{{ url('/') }}" class="text-stone-600 transition hover:text-stone-900">Inicio</a>
                 <a href="{{ route('material-categories.index') }}" class="text-stone-600 transition hover:text-stone-900">Categorías</a>
-                <a href="{{ route('materials.index') }}" class="text-amber-800 transition hover:text-amber-950">Materiales</a>
+                <a href="{{ route('materials.index') }}" class="text-stone-600 transition hover:text-stone-900">Materiales</a>
+                <a href="{{ route('products.index') }}" class="text-amber-800 transition hover:text-amber-950">Productos</a>
             </nav>
         </div>
     </header>
