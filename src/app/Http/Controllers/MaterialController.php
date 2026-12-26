@@ -106,6 +106,7 @@ class MaterialController extends Controller
         $usage = UnitOfMeasure::findOrFail($request->integer('usage_unit_id'));
         $method = $request->string('waste_method')->toString();
         $hasPercentage = in_array($method, ['percentage', 'both'], true);
+        $hasQuantity = in_array($method, ['fixed', 'both'], true);
 
         return [
             'category_id' => $request->filled('category_id') ? $request->integer('category_id') : null,
@@ -122,6 +123,7 @@ class MaterialController extends Controller
             ),
             'waste_method' => $method,
             'default_waste_percentage' => $hasPercentage ? $request->input('default_waste_percentage') : 0,
+            'default_waste_quantity' => $hasQuantity ? $request->input('default_waste_quantity') : 0,
             'is_active' => $request->boolean('is_active'),
         ];
     }

@@ -68,6 +68,9 @@
                         @if (in_array($material->waste_method, ['percentage', 'both'], true))
                             · {{ rtrim(rtrim(number_format((float) $material->default_waste_percentage, 4, '.', ''), '0'), '.') }}%
                         @endif
+                        @if (in_array($material->waste_method, ['fixed', 'both'], true))
+                            · {{ rtrim(rtrim(number_format((float) $material->default_waste_quantity, 6, '.', ''), '0'), '.') }} {{ $material->usageUnit?->symbol }} fijos
+                        @endif
                     </dd>
                 </div>
                 <div>

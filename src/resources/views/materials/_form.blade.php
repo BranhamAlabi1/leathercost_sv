@@ -110,6 +110,14 @@
                 class="w-full rounded-md border border-stone-300 px-3 py-2 text-sm focus:border-amber-700 focus:outline-none focus:ring-1 focus:ring-amber-700">
             @error('default_waste_percentage') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
         </div>
+
+        <div class="md:col-span-2">
+            <label for="default_waste_quantity" class="mb-1 block text-sm font-medium text-stone-700">Cantidad fija de desperdicio (unidades de consumo)</label>
+            <input id="default_waste_quantity" name="default_waste_quantity" type="number" min="0" step="0.000001"
+                value="{{ old('default_waste_quantity', $material?->default_waste_quantity ?? 0) }}"
+                class="w-full rounded-md border border-stone-300 px-3 py-2 text-sm focus:border-amber-700 focus:outline-none focus:ring-1 focus:ring-amber-700">
+            @error('default_waste_quantity') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+        </div>
     </div>
 
     @unless ($editing)

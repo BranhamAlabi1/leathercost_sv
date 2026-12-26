@@ -50,6 +50,12 @@ class MaterialRequest extends FormRequest
                 'max:100',
                 Rule::requiredIf(fn () => in_array($this->input('waste_method'), ['percentage', 'both'], true)),
             ],
+            'default_waste_quantity' => [
+                'nullable',
+                'numeric',
+                'min:0',
+                Rule::requiredIf(fn () => in_array($this->input('waste_method'), ['fixed', 'both'], true)),
+            ],
             'is_active' => ['boolean'],
             'purchase_price' => ['nullable', 'numeric', 'min:0'],
             'effective_at' => ['nullable', 'date'],
@@ -63,6 +69,7 @@ class MaterialRequest extends FormRequest
     {
         return [
             'default_waste_percentage.required' => 'Indica el porcentaje de desperdicio para el método seleccionado.',
+            'default_waste_quantity.required' => 'Indica la cantidad fija de desperdicio para el método seleccionado.',
             'usage_unit_id.required' => 'Selecciona la unidad de consumo.',
         ];
     }

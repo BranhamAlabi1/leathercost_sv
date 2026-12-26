@@ -21,6 +21,7 @@ class Material extends Model
         'current_unit_cost',
         'waste_method',
         'default_waste_percentage',
+        'default_waste_quantity',
         'is_active',
     ];
 
@@ -30,6 +31,7 @@ class Material extends Model
             'usage_per_purchase_unit' => 'decimal:10',
             'current_unit_cost' => 'decimal:4',
             'default_waste_percentage' => 'decimal:4',
+            'default_waste_quantity' => 'decimal:6',
             'is_active' => 'boolean',
         ];
     }
