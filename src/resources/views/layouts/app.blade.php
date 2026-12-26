@@ -17,6 +17,7 @@
                 <a href="{{ route('products.index') }}" class="text-stone-600 transition hover:text-stone-900">Productos</a>
                 <a href="{{ route('recipes.index') }}" class="text-stone-600 transition hover:text-stone-900">Recetas</a>
                 <a href="{{ route('cost-calculations.index') }}" class="text-amber-800 transition hover:text-amber-950">Costos</a>
+                <a href="{{ route('guide.index') }}" class="rounded-md border border-stone-300 px-2 py-1 text-stone-600 transition hover:bg-stone-50 hover:text-stone-900">Cómo usar</a>
             </nav>
         </div>
     </header>

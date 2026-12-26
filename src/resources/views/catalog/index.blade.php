@@ -14,6 +14,7 @@
             </div>
             <div class="flex flex-wrap gap-3">
                 <a href="{{ route('products.create') }}" class="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50">Nuevo producto</a>
+                <a href="{{ route('guide.index') }}" class="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 hover:bg-stone-50">Cómo usar</a>
                 <a href="{{ route('cost-calculations.create') }}" class="rounded-md bg-amber-800 px-4 py-2 text-sm font-medium text-white hover:bg-amber-900">Calcular costo</a>
             </div>
         </div>

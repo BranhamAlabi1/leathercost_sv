@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CostCalculationController;
+use App\Http\Controllers\GuideController;
 use App\Http\Controllers\LaborRateController;
 use App\Http\Controllers\MaterialCategoryController;
 use App\Http\Controllers\MaterialController;
@@ -21,6 +22,8 @@ use App\Http\Controllers\RecipeVersionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [CatalogController::class, 'index'])->name('catalog.index');
+
+Route::get('como-usar', [GuideController::class, 'index'])->name('guide.index');
 
 Route::resource('material-categories', MaterialCategoryController::class)
     ->except(['show'])
