@@ -38,7 +38,11 @@ class ProductController extends Controller
 
     public function show(Product $product): View
     {
-        $product->load(['category', 'baseUnit']);
+        $product->load([
+            'category',
+            'baseUnit',
+            'media' => fn ($query) => $query->orderByDesc('is_primary')->orderBy('sort_order')->orderBy('id'),
+        ]);
         $variants = $product->variants()->orderBy('name')->get();
 
         return view('products.show', compact('product', 'variants'));

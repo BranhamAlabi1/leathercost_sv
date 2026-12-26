@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CostCalculationController;
 use App\Http\Controllers\LaborRateController;
 use App\Http\Controllers\MaterialCategoryController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\OverheadRuleController;
 use App\Http\Controllers\PricingRuleController;
 use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProductMediaController;
 use App\Http\Controllers\ProductVariantController;
 use App\Http\Controllers\RecipeComponentController;
 use App\Http\Controllers\RecipeController;
@@ -18,9 +20,7 @@ use App\Http\Controllers\RecipeOperationController;
 use App\Http\Controllers\RecipeVersionController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [CatalogController::class, 'index'])->name('catalog.index');
 
 Route::resource('material-categories', MaterialCategoryController::class)
     ->except(['show'])
@@ -37,6 +37,12 @@ Route::resource('product-categories', ProductCategoryController::class)
     ->parameters(['product-categories' => 'productCategory']);
 
 Route::resource('products', ProductController::class);
+Route::post('products/{product}/media', [ProductMediaController::class, 'store'])
+    ->name('products.media.store');
+Route::delete('products/{product}/media/{media}', [ProductMediaController::class, 'destroy'])
+    ->name('products.media.destroy');
+Route::post('products/{product}/media/{media}/primary', [ProductMediaController::class, 'primary'])
+    ->name('products.media.primary');
 Route::resource('products.variants', ProductVariantController::class)
     ->except(['index', 'show'])
     ->parameters(['variants' => 'variant']);

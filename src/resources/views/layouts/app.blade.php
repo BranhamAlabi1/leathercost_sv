@@ -9,9 +9,9 @@
 <body class="min-h-screen bg-stone-100 text-stone-800 antialiased">
     <header class="border-b border-stone-200 bg-white">
         <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-            <a href="{{ url('/') }}" class="text-lg font-semibold tracking-tight text-stone-900">LeatherCost SV</a>
+            <a href="{{ route('catalog.index') }}" class="text-lg font-semibold tracking-tight text-stone-900">LeatherCost SV</a>
             <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium">
-                <a href="{{ url('/') }}" class="text-stone-600 transition hover:text-stone-900">Inicio</a>
+                <a href="{{ route('catalog.index') }}" class="text-stone-600 transition hover:text-stone-900">Catálogo</a>
                 <a href="{{ route('material-categories.index') }}" class="text-stone-600 transition hover:text-stone-900">Categorías</a>
                 <a href="{{ route('materials.index') }}" class="text-stone-600 transition hover:text-stone-900">Materiales</a>
                 <a href="{{ route('products.index') }}" class="text-stone-600 transition hover:text-stone-900">Productos</a>
