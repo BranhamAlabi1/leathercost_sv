@@ -20,3 +20,5 @@ RUN apt-get update && apt-get install -y \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www/html
+
+COPY docker/php-app.ini /usr/local/etc/php/conf.d/99-leathercost.ini
